@@ -63,11 +63,13 @@ namespace hp_shake
 		[HarmonyPostfix]
 		[HarmonyPatch(typeof(ExampleCharacterCamera), nameof(ExampleCharacterCamera.Awake))]
 		static void OverrideAwake(ExampleCharacterCamera __instance) {
-			active_camera = __instance;
+			if ((!active_camera || !active_camera.isActiveAndEnabled) && __instance.isActiveAndEnabled) {
+				active_camera = __instance;
+			}
 		}
 	}
 
-	[BepInPlugin("hp_shake", "HP Shake", "0.0.1")]
+	[BepInPlugin("hp_shake", "HP Shake", "0.0.2")]
 	public class HP_Shake : BasePlugin
 	{
 		internal static new ManualLogSource Log;
